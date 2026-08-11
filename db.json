@@ -1,0 +1,63 @@
+{
+  "$schema": "./node_modules/json-server/schema.json",
+  "cpus": [
+    {
+      "id": "cpu-001",
+      "nombre": "Ryzen 7 7800X3D",
+      "marca": "AMD",
+      "socket": "AM5",
+      "tdp": "120W",
+      "precio": 389.99
+    },
+    {
+      "id": "cpu-002",
+      "nombre": "Core i7-14700K",
+      "marca": "Intel",
+      "socket": "LGA1700",
+      "tdp": "125W",
+      "precio": 399.99
+    }
+  ],
+  "motherboards": [
+    {
+      "id": "mb-001",
+      "nombre": "ASUS ROG Strix B650E-F Gaming WiFi",
+      "socket": "AM5",
+      "precio": 259.99
+    },
+    {
+      "id": "mb-002",
+      "nombre": "MSI MAG Z790 Tomahawk WiFi",
+      "socket": "LGA1700",
+      "precio": 239.99
+    }
+  ],
+  "gpus": [
+    {
+      "id": "gpu-001",
+      "nombre": "NVIDIA GeForce RTX 4070 Super",
+      "consumo": "220W",
+      "precio": 599.99
+    },
+    {
+      "id": "gpu-002",
+      "nombre": "AMD Radeon RX 7800 XT",
+      "consumo": "263W",
+      "precio": 499.99
+    }
+  ],
+  "psus": [
+    {
+      "id": "psu-001",
+      "nombre": "Corsair RM750x 750W 80+ Gold",
+      "capacidad": "750W",
+      "precio": 119.99
+    },
+    {
+      "id": "psu-002",
+      "nombre": "Seasonic Focus GX-850 850W 80+ Gold",
+      "capacidad": "850W",
+      "precio": 139.99
+    }
+  ]
+}
