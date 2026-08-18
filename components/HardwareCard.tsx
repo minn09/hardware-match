@@ -1,5 +1,6 @@
 'use client';
 import { Card, CardHeader, CardTitle, CardAction, CardContent, CardFooter } from '@/components/ui/card';
+import { BuildItem } from './BuildCardItem';
 export interface HardwareItem {
   id: string;
   nombre: string;
@@ -12,8 +13,8 @@ export interface HardwareItem {
 }
 
 interface HardwareCardProps {
-  item: HardwareItem;
-  onAdd?: (item: HardwareItem) => void;
+  item: BuildItem;
+  onAdd?: (item: BuildItem) => void;
 }
 
 export default function HardwareCard({ item, onAdd }: HardwareCardProps) {
