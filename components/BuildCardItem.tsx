@@ -1,19 +1,9 @@
 'use client';
 
+import { BuildItem } from "@/types/hardware";
+import { Trash } from 'lucide-react';
 import { Button } from "./ui/button";
-import { Trash } from 'lucide-react'
 
-export interface BuildItem {
-  id: string;
-  nombre: string;
-  precio: number;
-  type: 'cpu' | 'gpu' | 'motherboard' | 'psu';
-  marca?: string;     // CPUs
-  socket?: string;    // CPUs, Motherboards
-  tdp?: string;       // CPUs
-  consumo?: string;   // GPUs
-  capacidad?: string; // PSUs
-}
 interface BuildItemProps {
   item: BuildItem;
   onRemove: (id: string) => void;
@@ -28,6 +18,12 @@ export default function BuildCardItem({ item, onRemove }: BuildItemProps) {
       <div className='flex items-center justify-between gap-2'>
         <span className="text-lg font-bold leading-tight">
           {item.marca ? `${item.marca} | ${item.nombre}` : item.nombre}
+        </span>
+        <span>
+          x{item.quantity}
+        </span>
+        <span>
+          subtotal: {(item.precio * item.quantity).toFixed(2)}
         </span>
         <span className="text-base font-bold text-emerald-600 dark:text-emerald-400">
           ${item.precio.toFixed(2)}

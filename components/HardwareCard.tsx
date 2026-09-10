@@ -1,22 +1,10 @@
 'use client';
-import { Card, CardHeader, CardTitle, CardAction, CardContent, CardFooter } from '@/components/ui/card';
-import { BuildItem } from './BuildCardItem';
-export interface HardwareItem {
-  id: string;
-  nombre: string;
-  precio: number;
-  marca?: string;     // CPUs
-  socket?: string;    // CPUs, Motherboards
-  tdp?: string;       // CPUs
-  consumo?: string;   // GPUs
-  capacidad?: string; // PSUs
-}
-
+import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { HardwareItem } from '@/types/hardware';
 interface HardwareCardProps {
-  item: BuildItem;
-  onAdd?: (item: BuildItem) => void;
+  item: HardwareItem;
+  onAdd?: (item: HardwareItem) => void;
 }
-
 export default function HardwareCard({ item, onAdd }: HardwareCardProps) {
   // Construimos las especificaciones dinámicamente según las propiedades del objeto
   const specs: { label: string; value: string }[] = [];

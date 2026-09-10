@@ -3,14 +3,14 @@
 import BuildCard from "@/components/BuildCard";
 import HardwareCard from "@/components/HardwareCard";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import type { BuildItem, HardwareItem } from '@/types/hardware';
 import { useState } from 'react';
-import { BuildItem } from './BuildCardItem';
 
 interface HardwareBuilderClientProps {
-  cpus: BuildItem[];
-  motherboards: BuildItem[];
-  gpus: BuildItem[];
-  psus: BuildItem[];
+  cpus: HardwareItem[];
+  motherboards: HardwareItem[];
+  gpus: HardwareItem[];
+  psus: HardwareItem[];
 }
 
 export default function HardwareBuilderClient({
@@ -20,10 +20,16 @@ export default function HardwareBuilderClient({
   psus
 }: HardwareBuilderClientProps) {
   const [buildItems, setBuildItems] = useState<BuildItem[]>([]);
-  const totalPrice = buildItems.reduce((acc, item) => acc + item.precio, 0)
+  const totalPrice = buildItems.reduce((acc, item) => acc + item.precio * item.quantity, 0)
 
-  const handleAddItem = (newItem: BuildItem) => {
-    setBuildItems((prev) => [...prev, newItem]);
+  const handleAddItem = (newItem: HardwareItem) => {
+    setBuildItems((prev) => {
+      const existingItem = prev.find((item) => item.id === newItem.id);
+      if (existingItem) {
+        return prev.map((item) => item.id === newItem.id ? { ...item, quantity: item.quantity + 1 } : item)
+      }
+      return [...prev, { ...newItem, quantity: 1 }]
+    });
   };
 
   const handleRemoveItem = (id: string) => {
@@ -71,7 +77,11 @@ export default function HardwareBuilderClient({
 
       <div className="md:col-span-5">
         <h1 className="text-2xl font-bold mb-4">Build Actual</h1>
-        <BuildCard items={buildItems} onRemove={handleRemoveItem} totalPrice={totalPrice} />
+        {buildItems.length === 0 ? (
+          <p className="text-gray-500">No hay componentes en tu build.</p>
+        ) : (
+          <BuildCard items={buildItems} onRemove={handleRemoveItem} totalPrice={totalPrice} />
+        )}
       </div>
     </div>
   );

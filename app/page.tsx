@@ -1,9 +1,9 @@
-import { BuildItem } from "@/components/BuildCardItem";
 import HardwareBuilderClient from "@/components/HardwareBuilderClient";
+import { HardwareItem } from "@/types/hardware";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 
-async function getData(endpoint: string): Promise<BuildItem[]> {
+async function getData(endpoint: string): Promise<HardwareItem[]> {
   const res = await fetch(`${API_URL}/${endpoint}`, { cache: 'no-store' });
   if (!res.ok) throw new Error(`Error al obtener ${endpoint}`);
   return res.json();
