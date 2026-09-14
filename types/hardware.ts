@@ -7,8 +7,8 @@ export interface HardwareItem {
   marca?: string // CPUs
   socket?: string // CPUs, Motherboards
   tdp?: string // CPUs
-  consumo?: string // GPUs
-  capacidad?: string // PSUs
+  consumo?: number // GPUs
+  capacidad?: number // PSUs
 }
 
 // Solo para build

@@ -21,6 +21,11 @@ export default function HardwareBuilderClient({
 }: HardwareBuilderClientProps) {
   const [buildItems, setBuildItems] = useState<BuildItem[]>([]);
   const totalPrice = buildItems.reduce((acc, item) => acc + item.precio * item.quantity, 0)
+  const totalWattsConsumed = buildItems.reduce((acc, item) => {
+    return acc + (item.consumo ? item.consumo * item.quantity : 0);
+  }, 0)
+  const psuItem = buildItems.find((item) => item.type === 'psu' || item.capacidad)
+  const maxPsuWatts = psuItem ? Number(psuItem.capacidad) : Infinity
 
   const handleAddItem = (newItem: HardwareItem) => {
     setBuildItems((prev) => {
@@ -63,7 +68,7 @@ export default function HardwareBuilderClient({
 
           <TabsContent value="gpu" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {gpus.map((item) => (
-              <HardwareCard key={item.id} item={item} onAdd={handleAddItem} />
+              <HardwareCard key={item.id} item={item} onAdd={handleAddItem} disabled={maxPsuWatts !== Infinity && (totalWattsConsumed + (item.consumo || 0)) > maxPsuWatts} />
             ))}
           </TabsContent>
 

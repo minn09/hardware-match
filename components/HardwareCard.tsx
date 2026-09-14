@@ -4,10 +4,11 @@ import { HardwareItem } from '@/types/hardware';
 interface HardwareCardProps {
   item: HardwareItem;
   onAdd?: (item: HardwareItem) => void;
+  disabled?: boolean
 }
-export default function HardwareCard({ item, onAdd }: HardwareCardProps) {
+export default function HardwareCard({ item, onAdd, disabled }: HardwareCardProps) {
   // Construimos las especificaciones dinámicamente según las propiedades del objeto
-  const specs: { label: string; value: string }[] = [];
+  const specs: { label: string; value: string | number }[] = [];
 
   if (item.socket) specs.push({ label: 'Socket', value: item.socket });
   if (item.tdp) specs.push({ label: 'TDP', value: item.tdp });
@@ -31,9 +32,13 @@ export default function HardwareCard({ item, onAdd }: HardwareCardProps) {
           <CardAction>
             <button
               onClick={() => onAdd?.(item)}
-              className="bg-primary text-primary-foreground text-xs font-medium px-3 py-1.5 rounded-md hover:bg-primary/90 transition-colors cursor-pointer"
+              disabled={disabled}
+              className={`text-xs font-medium px-3 py-1.5 rounded-md transition-colors ${disabled
+                ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                : 'bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer'
+                }`}
             >
-              Agregar
+              {disabled ? "Exceso de watts" : "Agregar"}
             </button>
           </CardAction>
         </div>

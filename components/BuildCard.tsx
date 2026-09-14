@@ -1,17 +1,7 @@
 'use client';
 import { Card, CardFooter, CardHeader } from '@/components/ui/card';
+import { BuildItem } from '@/types/hardware';
 import BuildCardItem from './BuildCardItem';
-interface BuildItem {
-  id: string;
-  nombre: string;
-  precio: number;
-  type: 'cpu' | 'gpu' | 'motherboard' | 'psu';
-  marca?: string;     // CPUs
-  socket?: string;    // CPUs, Motherboards
-  tdp?: string;       // CPUs
-  consumo?: string;   // GPUs
-  capacidad?: string; // PSUs
-}
 interface BuildItemProps {
   items: BuildItem[];
   onRemove: (id: string) => void;
@@ -28,7 +18,7 @@ export default function BuildCard({ items, onRemove, totalPrice }: BuildItemProp
         </div>
       </CardHeader>
       <CardFooter className="p-0 flex justify-between items-center border-t">
-        <span className="text-xs text-muted-foreground">Precio total</span>
+        <span className="text-xl text-muted-foreground">Precio total</span>
         <span className="text-base font-bold text-emerald-600 dark:text-emerald-400">
           ${totalPrice.toFixed(2)}
         </span>
