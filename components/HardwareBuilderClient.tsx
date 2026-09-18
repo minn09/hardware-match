@@ -26,6 +26,15 @@ export default function HardwareBuilderClient({
   }, 0)
   const psuItem = buildItems.find((item) => item.type === 'psu' || item.capacidad)
   const maxPsuWatts = psuItem ? Number(psuItem.capacidad) : Infinity
+  const cpuItem = buildItems.find((item) => item.type === 'cpu')
+  const motherboardItem = buildItems.find((item) => item.type === 'motherboard')
+
+  function isCompatible(itemA: HardwareItem | undefined, itemB: HardwareItem | undefined): boolean {
+    if ((itemA === undefined) || (itemB === undefined)) {
+      return true
+    }
+    return itemA.socket === itemB.socket
+  }
 
   const handleAddItem = (newItem: HardwareItem) => {
     setBuildItems((prev) => {
@@ -56,19 +65,19 @@ export default function HardwareBuilderClient({
 
           <TabsContent value="cpu" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {cpus.map((item) => (
-              <HardwareCard key={item.id} item={item} onAdd={handleAddItem} />
+              <HardwareCard key={item.id} item={item} onAdd={handleAddItem} disabled={!isCompatible(item, motherboardItem)} disabledReason={`Socket no compatible, necesitas: ${motherboardItem?.socket}`} />
             ))}
           </TabsContent>
 
           <TabsContent value="motherboard" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {motherboards.map((item) => (
-              <HardwareCard key={item.id} item={item} onAdd={handleAddItem} />
+              <HardwareCard key={item.id} item={item} onAdd={handleAddItem} disabled={!isCompatible(item, cpuItem)} disabledReason={`Socket no compatible, necesitas: ${cpuItem?.socket}`} />
             ))}
           </TabsContent>
 
           <TabsContent value="gpu" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {gpus.map((item) => (
-              <HardwareCard key={item.id} item={item} onAdd={handleAddItem} disabled={maxPsuWatts !== Infinity && (totalWattsConsumed + (item.consumo || 0)) > maxPsuWatts} />
+              <HardwareCard key={item.id} item={item} onAdd={handleAddItem} disabled={maxPsuWatts !== Infinity && (totalWattsConsumed + (item.consumo || 0)) > maxPsuWatts} disabledReason="Exceso de watts" />
             ))}
           </TabsContent>
 

@@ -5,8 +5,9 @@ interface HardwareCardProps {
   item: HardwareItem;
   onAdd?: (item: HardwareItem) => void;
   disabled?: boolean
+  disabledReason?: string
 }
-export default function HardwareCard({ item, onAdd, disabled }: HardwareCardProps) {
+export default function HardwareCard({ item, onAdd, disabled, disabledReason }: HardwareCardProps) {
   // Construimos las especificaciones dinámicamente según las propiedades del objeto
   const specs: { label: string; value: string | number }[] = [];
 
@@ -38,7 +39,7 @@ export default function HardwareCard({ item, onAdd, disabled }: HardwareCardProp
                 : 'bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer'
                 }`}
             >
-              {disabled ? "Exceso de watts" : "Agregar"}
+              {disabled ? (disabledReason ?? "No compatible") : "Agregar"}
             </button>
           </CardAction>
         </div>
