@@ -7,6 +7,7 @@
       "nombre": "Ryzen 7 7800X3D",
       "marca": "AMD",
       "socket": "AM5",
+      "consumo": 120,
       "tdp": 120,
       "precio": 389.99
     },
@@ -17,6 +18,7 @@
       "marca": "Intel",
       "socket": "LGA1700",
       "tdp": 125,
+      "consumo": 125,
       "precio": 399.99
     }
   ],

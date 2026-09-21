@@ -36,6 +36,10 @@ export default function HardwareBuilderClient({
     return itemA.socket === itemB.socket
   }
 
+  function isTotalPowerExceeded(): boolean {
+    return totalWattsConsumed > maxPsuWatts
+  }
+
   const handleAddItem = (newItem: HardwareItem) => {
     setBuildItems((prev) => {
       const existingItem = prev.find((item) => item.id === newItem.id);
@@ -94,7 +98,7 @@ export default function HardwareBuilderClient({
         {buildItems.length === 0 ? (
           <p className="text-gray-500">No hay componentes en tu build.</p>
         ) : (
-          <BuildCard items={buildItems} onRemove={handleRemoveItem} totalPrice={totalPrice} />
+          <BuildCard items={buildItems} onRemove={handleRemoveItem} totalPrice={totalPrice} isTotalPowerExceeded={isTotalPowerExceeded()} />
         )}
       </div>
     </div>
