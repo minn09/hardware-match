@@ -4,7 +4,7 @@ import BuildCard from "@/components/BuildCard";
 import HardwareCard from "@/components/HardwareCard";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { BuildItem, HardwareItem } from '@/types/hardware';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface HardwareBuilderClientProps {
   cpus: HardwareItem[];
@@ -12,6 +12,7 @@ interface HardwareBuilderClientProps {
   gpus: HardwareItem[];
   psus: HardwareItem[];
 }
+const STORAGE_KEY = 'hardware-builder-build';
 
 export default function HardwareBuilderClient({
   cpus,
@@ -19,7 +20,15 @@ export default function HardwareBuilderClient({
   gpus,
   psus
 }: HardwareBuilderClientProps) {
-  const [buildItems, setBuildItems] = useState<BuildItem[]>([]);
+  const [buildItems, setBuildItems] = useState<BuildItem[]>(() => {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(buildItems));
+  }, [buildItems]);
+
   const totalPrice = buildItems.reduce((acc, item) => acc + item.precio * item.quantity, 0)
   const totalWattsConsumed = buildItems.reduce((acc, item) => {
     return acc + (item.consumo ? item.consumo * item.quantity : 0);
