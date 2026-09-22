@@ -6,7 +6,7 @@ export interface HardwareItem {
   type: "cpu" | "gpu" | "motherboard" | "psu"
   marca?: string // CPUs
   socket?: string // CPUs, Motherboards
-  tdp?: string // CPUs
+  tdp: number // CPUs
   consumo?: number // GPUs
   capacidad?: number // PSUs
 }

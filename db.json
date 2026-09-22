@@ -49,9 +49,9 @@
     {
       "id": "gpu-002",
       "type": "gpu",
-      "nombre": "AMD Radeon RX 7800 XT",
-      "consumo": 263,
-      "precio": 499.99
+      "nombre": "AMD Radeon RX 7600",
+      "consumo": 170,
+      "precio": 299.99
     },
     {
       "id": "gpu-003",
